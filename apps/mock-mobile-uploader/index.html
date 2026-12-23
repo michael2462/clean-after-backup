@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mock Mobile Uploader — Clean After Backup</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Mock mobile uploader</h1>
+        <p class="muted">
+          Stands in for the iOS app. Joins an existing session created by the
+          desktop receiver and uploads the files you pick into it.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>1. Pairing</h2>
+        <p class="muted">
+          Open the desktop app, copy the <strong>full pairing JSON</strong> from
+          the pairing screen, and paste it here. Or enter the three fields
+          manually.
+        </p>
+        <div class="field">
+          <label for="pairing-json">Paste pairing JSON</label>
+          <textarea id="pairing-json" rows="5" placeholder='{"serverUrl":"http://...","sessionId":"...","token":"..."}'></textarea>
+          <button id="apply-json" class="btn">Apply</button>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="server-url">Server URL</label>
+            <input id="server-url" type="text" placeholder="http://192.168.1.42:8787" />
+          </div>
+          <div class="field">
+            <label for="session-id">Session ID</label>
+            <input id="session-id" type="text" />
+          </div>
+          <div class="field">
+            <label for="token">Token</label>
+            <input id="token" type="text" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="health-check" class="btn">Check server</button>
+          <span id="health-status" class="muted">Not checked.</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Files</h2>
+        <div class="field">
+          <label for="files">Pick files to upload</label>
+          <input id="files" type="file" multiple />
+        </div>
+        <div class="field">
+          <label>
+            <input id="show-percent" type="checkbox" />
+            Show real upload % (uses XHR, slower)
+          </label>
+          <p class="muted" style="font-size: 13px;">
+            With this off, files are uploaded via fetch — you'll see status only
+            (pending, hashing, uploading, verified, failed). With it on, an XHR
+            progress event drives a real byte-level bar. We never fake the bar.
+          </p>
+        </div>
+        <p class="notice notice--warning">
+          Heads-up: SHA-256 is computed in the browser. Multi-GB videos can be
+          memory-heavy here. The iOS app will hash by streaming through
+          CryptoKit instead.
+        </p>
+        <div class="actions">
+          <button id="start-upload" class="btn btn--primary">Upload &amp; verify</button>
+          <button id="finish" class="btn">Mark session complete</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Progress</h2>
+        <ul id="file-list"></ul>
+        <p id="overall" class="muted">No uploads yet.</p>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

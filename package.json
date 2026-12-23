@@ -1,0 +1,22 @@
+{
+  "name": "clean-after-backup",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first desktop receiver for safely backing up iPhone photos before deletion.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:desktop": "npm --workspace apps/desktop run dev",
+    "dev:mock": "npm --workspace apps/mock-mobile-uploader run dev",
+    "build:shared": "npm --workspace packages/shared run build",
+    "build:desktop": "npm --workspace apps/desktop run build",
+    "build:mock": "npm --workspace apps/mock-mobile-uploader run build",
+    "build": "npm run build:shared && npm run build:desktop && npm run build:mock",
+    "typecheck": "npm --workspaces --if-present run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
